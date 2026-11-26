@@ -1,5 +1,6 @@
 import { Instagram, Facebook, MessageCircle } from 'lucide-react';
 import { RESTAURANT_CONFIG } from '../config/restaurantConfig';
+import { ItalianLogo } from './ItalianLogo';
 
 const QUICK_LINKS = [
   { href: '#accueil', label: 'Accueil' },
@@ -24,9 +25,10 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-3">
             <a
               href="#accueil"
-              className="font-serif-display text-2xl sm:text-3xl font-semibold tracking-[0.14em] uppercase text-[#F7F2E8] inline-block"
+              aria-label="Italiano Vero — Retour en haut"
+              className="inline-block"
             >
-              {RESTAURANT_CONFIG.name}
+              <ItalianLogo variant="footer" />
             </a>
             <p className="font-serif-display italic text-lg text-[#E7DCC9]">
               {RESTAURANT_CONFIG.slogan}

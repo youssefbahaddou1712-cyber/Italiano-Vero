@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { RESTAURANT_CONFIG } from '../config/restaurantConfig';
+import { ItalianLogo } from './ItalianLogo';
 
 const DESKTOP_LINKS = [
   { href: '#accueil', label: 'Accueil' },
@@ -51,12 +51,13 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line brand wordmark */}
+        {/* Zone 1: Single-line animated brand logo */}
         <a
           href="#accueil"
-          className="font-serif-display text-xl md:text-2xl font-semibold tracking-[0.14em] uppercase whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B83A32]"
+          aria-label="Italiano Vero — Accueil"
+          className="whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B83A32]"
         >
-          {RESTAURANT_CONFIG.name}
+          <ItalianLogo variant="navbar" scrolled={scrolled} />
         </a>
 
         {/* Zone 2: Concise single-line text links */}
