@@ -1,8 +1,13 @@
 import { ArrowRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { RESTAURANT_CONFIG } from '../config/restaurantConfig';
 import { ResilientImage } from './ResilientImage';
 
+const HERO_WORDS = ['L\u2019Italie', 'dans', 'toute', 'son', 'authenticité'];
+
 export function HeroSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="accueil" className="relative bg-[#20201D] text-[#F7F2E8]">
       {/* Full-bleed Hero Viewport */}
@@ -22,7 +27,12 @@ export function HeroSection() {
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-28 pb-14 md:pb-20">
           <div className="max-w-3xl">
-            <p className="text-sm sm:text-base tracking-wide text-[#E7DCC9] mb-4 font-medium">
+            <motion.p
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="text-sm sm:text-base tracking-wide text-[#E7DCC9] mb-4 font-medium"
+            >
               <span className="italic font-serif-display text-lg sm:text-xl text-[#F7F2E8]">
                 {RESTAURANT_CONFIG.slogan}
               </span>
@@ -32,7 +42,7 @@ export function HeroSection() {
               <span>
                 {RESTAURANT_CONFIG.city}, {RESTAURANT_CONFIG.country}
               </span>
-            </p>
+            </motion.p>
 
             <h1
               className="font-serif-display font-semibold tracking-tight text-[#F7F2E8] leading-[1.06] mb-5"
@@ -41,15 +51,39 @@ export function HeroSection() {
                 textWrap: 'balance',
               }}
             >
-              L&rsquo;Italie dans toute son authenticité
+              {HERO_WORDS.map((word, idx) => (
+                <motion.span
+                  key={word}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.1 + idx * 0.06,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="inline-block mr-[0.26em] last:mr-0"
+                >
+                  {word}
+                </motion.span>
+              ))}
             </h1>
 
-            <p className="text-base sm:text-lg text-[#F7F2E8]/90 leading-relaxed max-w-2xl mb-8">
+            <motion.p
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+              className="text-base sm:text-lg text-[#F7F2E8]/90 leading-relaxed max-w-2xl mb-8"
+            >
               Des ingrédients frais, des recettes traditionnelles et une passion pour la cuisine
               italienne.
-            </p>
+            </motion.p>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-wrap items-center gap-4"
+            >
               <a
                 href="#menu"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-medium rounded-sm bg-[#B83A32] text-[#F7F2E8] hover:bg-[#9E2E27] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F2E8]"
@@ -64,7 +98,7 @@ export function HeroSection() {
               >
                 Réserver une table
               </a>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

@@ -6,6 +6,9 @@ interface ItalianLogoProps {
   className?: string;
 }
 
+const BRAND_WORDMARK = 'ITALIANO VERO';
+const BRAND_LETTERS = BRAND_WORDMARK.split('');
+
 export function ItalianLogo({
   variant = 'navbar',
   scrolled = false,
@@ -20,7 +23,12 @@ export function ItalianLogo({
     isNavbar && scrolled ? '#E7DCC9' : '#F7F2E8';
 
   return (
-    <span className={`inline-flex items-center gap-3 select-none whitespace-nowrap shrink-0 ${className}`}>
+    <motion.span
+      initial={shouldReduceMotion ? false : 'hidden'}
+      animate="visible"
+      whileHover={shouldReduceMotion ? undefined : 'hover'}
+      className={`inline-flex items-center gap-3 select-none whitespace-nowrap shrink-0 ${className}`}
+    >
       {/* Animated Italian Crest Emblem */}
       <motion.svg
         viewBox="0 0 48 48"
@@ -28,7 +36,9 @@ export function ItalianLogo({
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         className={isNavbar ? 'w-8 h-8 md:w-9 md:h-9 shrink-0' : 'w-11 h-11 shrink-0'}
-        whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
+        variants={{
+          hover: { scale: 1.06 },
+        }}
         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       >
         {/* Outer fine medallion ring */}
@@ -86,14 +96,14 @@ export function ItalianLogo({
         />
 
         {/* Left & right olive sprigs */}
-        <motion.path
+        <path
           d="M14 29.5C16.5 31.2 19.2 31.8 21.5 31.5"
           stroke="#183D32"
           strokeWidth="1.35"
           strokeLinecap="round"
           className={isNavbar && !scrolled ? 'brightness-150' : ''}
         />
-        <motion.path
+        <path
           d="M34 29.5C31.5 31.2 28.8 31.8 26.5 31.5"
           stroke="#183D32"
           strokeWidth="1.35"
@@ -145,15 +155,49 @@ export function ItalianLogo({
         </g>
       </motion.svg>
 
-      {/* Single-line Brand Wordmark + Animated Tricolore Hairline */}
+      {/* Animated Letter-by-Letter Brand Wordmark + Tricolore Hairline */}
       <span className="inline-flex flex-col">
         <span
-          className={`font-serif-display font-semibold tracking-[0.14em] uppercase leading-none ${
+          aria-label={BRAND_WORDMARK}
+          className={`font-serif-display font-semibold tracking-[0.14em] uppercase leading-none inline-flex items-baseline ${
             isNavbar ? 'text-xl md:text-2xl' : 'text-2xl sm:text-3xl'
           }`}
         >
-          ITALIANO VERO
+          {BRAND_LETTERS.map((char, idx) => (
+            <motion.span
+              key={`${idx}-${char}`}
+              aria-hidden="true"
+              className="inline-block"
+              variants={
+                shouldReduceMotion
+                  ? undefined
+                  : {
+                      hidden: { opacity: 0, y: 8 },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                        transition: {
+                          duration: 0.42,
+                          delay: 0.08 + idx * 0.032,
+                          ease: [0.16, 1, 0.3, 1],
+                        },
+                      },
+                      hover: {
+                        y: -1.5,
+                        transition: {
+                          duration: 0.18,
+                          delay: idx * 0.015,
+                          ease: [0.16, 1, 0.3, 1],
+                        },
+                      },
+                    }
+              }
+            >
+              {char === ' ' ? '\u00A0' : char}
+            </motion.span>
+          ))}
         </span>
+
         <span className="mt-1 flex h-[2px] w-full overflow-hidden rounded-full opacity-90">
           <motion.span
             className="h-full flex-1 bg-[#183D32]"
@@ -178,6 +222,6 @@ export function ItalianLogo({
           />
         </span>
       </span>
-    </span>
+    </motion.span>
   );
 }
