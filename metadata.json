@@ -1,0 +1,6 @@
+{
+  "name": "ITALIANO VERO",
+  "description": "Il vero gusto d'Italia — Restaurant italien authentique à Casablanca, Maroc. Pizzas artisanales, pâtes fraîches, spécialités italiennes et desserts traditionnels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
